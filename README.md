@@ -1,127 +1,62 @@
-# 🛒 React Shopping Cart
+# Do-shop — React Shopping Cart
 
-A modern and responsive Shopping Cart application built with **React**, **React Query**, **Zustand**, and **Tailwind CSS**.
+A frontend shopping-cart project using React Query for product data and Zustand for cart state.
 
-## 🚀 Live Demo
+[Live demo](https://do-shop-eight.vercel.app/) · [Source](https://github.com/Anant23452/Do-shop)
 
-https://do-shop-eight.vercel.app/
+## Implemented
 
----
+- Fetch and cache products from Fake Store API.
+- Add a product, increase or decrease quantity, and remove an item.
+- Share cart state across routes and calculate totals in the interface.
+- Display loading and error states.
 
-## 📸 Screenshots
+Cart data is held in memory and resets on a page reload. Checkout is a preview screen: this project does not create orders, accept payments, manage inventory, or authenticate customers.
 
-### 🏠 Home Page
+## Screenshots
 
-![Home](./screenshots/home.png)
+| Products | Cart | Empty cart |
+| --- | --- | --- |
+| ![Product list](screenshots/home.png) | ![Shopping cart](screenshots/cart.png) | ![Empty cart](screenshots/empty-cart.png) |
 
-### 🛒 Shopping Cart
+## Run locally
 
-![Cart](./screenshots/cart.png)
+Use Node.js 24 and npm.
 
-### 📦 Empty Cart
-
-![Empty Cart](./screenshots/empty-cart.png)
-
----
-
-## ✨ Features
-
-- 🛍️ Fetch products from Fake Store API
-- ⚡ Fast API fetching using React Query
-- 🌍 Global state management with Zustand
-- ➕ Add products to cart
-- 🔼 Increase quantity
-- 🔽 Decrease quantity
-- ❌ Remove products
-- 💰 Automatic total price calculation
-- 📱 Responsive UI
-- 🎨 Modern card design with Tailwind CSS
-
----
-
-## 🛠️ Tech Stack
-
-- React
-- React Router
-- React Query
-- Zustand
-- Tailwind CSS
-- Fake Store API
-
----
-
-## 📂 Project Structure
-
-```text
-src
-│
-├── components
-│   ├── Navbar.jsx
-│   ├── ProductCard.jsx
-│   └── ProductGrid.jsx
-│
-├── pages
-│   ├── Home.jsx
-│   └── Cart.jsx
-│
-├── stores
-│   └── CartStore.js
-│
-├── services
-│   └── api.js
-│
-└── App.jsx
-```
-
----
-
-## 📖 What I Learned
-
-During this project, I learned how to:
-
-- Manage global state using Zustand
-- Fetch and cache API data with React Query
-- Build reusable React components
-- Handle immutable state updates using map() and filter()
-- Calculate totals using reduce()
-- Design responsive UI using Tailwind CSS
-
----
-
-## 🚀 Future Improvements
-
-- ✅ Persistent cart using Zustand Persist
-- ✅ Product search
-- ✅ Product filtering
-- ✅ Infinite scrolling
-- ✅ Wishlist feature
-- ✅ Backend integration with Node.js & MongoDB
-- ✅ User Authentication
-- ✅ Real Checkout & Payment Gateway
-
----
-
-## 📦 Installation
-
-```bash
-git clone https://github.com/yourusername/react-shopping-cart.git
-
-cd react-shopping-cart
-
-npm install
-
+~~~sh
+git clone https://github.com/Anant23452/Do-shop.git
+cd Do-shop
+npm ci
 npm run dev
-```
+~~~
 
----
+Open the URL shown by Vite. The current public product API does not require an environment file.
 
-## 👨‍💻 Author
+~~~sh
+npm run lint
+npm run build
+npm run preview
+~~~
 
-**Anant Kumar**
+There is no automated test suite in this repository yet.
 
-GitHub:
-https://github.com/Anant23452
+## Code map
 
----
+| Path | Purpose |
+| --- | --- |
+| [src/pages/Home.jsx](src/pages/Home.jsx) | Product query and request states |
+| [src/services/api.js](src/services/api.js) | Product API call |
+| [src/stores/CartStore.js](src/stores/CartStore.js) | Cart actions and quantities |
+| [src/pages/Cart.jsx](src/pages/Cart.jsx) | Cart view and totals |
+| [src/pages/Checkout.jsx](src/pages/Checkout.jsx) | Checkout preview and current limitation |
 
-⭐ If you liked this project, consider giving it a star!
+**Stack:** React, Vite, React Router, TanStack Query, Zustand, and Tailwind CSS.
+
+## Roadmap
+
+- [ ] Persist cart data and validate restored quantities.
+- [ ] Test quantity changes, removal, and totals.
+- [ ] Add product search and filtering.
+- [ ] Build an order backend before connecting a payment provider.
+
+Fake Store API provides the demonstration product data. This is a learning and portfolio project, not a live store.
